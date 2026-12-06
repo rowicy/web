@@ -1,0 +1,48 @@
+---
+import '@/styles/globals.css';
+import { ExternalLink } from 'lucide-react';
+import Layout from '@/layouts/Layout.astro';
+import PageTitle from '@/components/PageTitle.astro';
+import Section from '@/components/Section.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import gallery from '@/data/gallery';
+import siteInfo from '@/data/siteInfo';
+
+const title = 'Gallery';
+---
+
+<Layout
+  title={title}
+  description=`${siteInfo.appName}のイベント登壇資料などを掲載するギャラリーです。`
+>
+  <PageTitle title={title} />
+  <Section>
+    <div class="grid gap-5 lg:grid-cols-2">
+      {
+        gallery.map(item => (
+          <article>
+            <a
+              class="group block h-full rounded-lg border bg-card p-4 text-card-foreground shadow-sm sm:p-6"
+              href={item.type === 'detail' ? `/gallery/${item.id}` : item.href}
+            >
+              <h2 class="flex items-center gap-2 text-2xl font-semibold group-hover:underline group-focus-visible:underline">
+                {item.title}
+                {item.type === 'external' && (
+                  <ExternalLink
+                    aria-hidden="true"
+                    className="size-4 shrink-0"
+                  />
+                )}
+              </h2>
+              <p class="mt-2 text-sm text-muted-foreground">
+                {item.description}
+              </p>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Breadcrumb items={[{ name: title }]} />
+</Layout>

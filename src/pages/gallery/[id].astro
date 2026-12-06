@@ -1,0 +1,43 @@
+---
+import '@/styles/globals.css';
+import Layout from '@/layouts/Layout.astro';
+import PageTitle from '@/components/PageTitle.astro';
+import Section from '@/components/Section.astro';
+import Breadcrumb from '@/components/Breadcrumb.astro';
+import gallery, { type GalleryDetail } from '@/data/gallery';
+
+interface Props {
+  item: GalleryDetail;
+}
+
+export function getStaticPaths() {
+  return gallery
+    .filter(item => item.type === 'detail')
+    .map(item => ({ params: { id: item.id }, props: { item } }));
+}
+
+const { item } = Astro.props;
+---
+
+<Layout title={item.title} description={item.description}>
+  <PageTitle title={item.title} />
+  <Section>
+    <div class="mx-auto max-w-4xl">
+      <p class="mb-4">{item.description}</p>
+      <iframe
+        class="block aspect-video w-full rounded-md border-0 bg-muted"
+        src={item.embedUrl}
+        title={item.embedTitle?.trim() || item.title}
+        loading="lazy"
+        allowfullscreen
+        allow="web-share"></iframe>
+      <a class="mt-4 inline-block text-sm underline" href={item.href}>
+        {item.title}の掲載元を見る
+      </a>
+    </div>
+  </Section>
+
+  <Breadcrumb
+    items={[{ name: 'Gallery', href: '/gallery' }, { name: item.title }]}
+  />
+</Layout>
