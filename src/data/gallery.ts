@@ -7,7 +7,7 @@ type GalleryItemBase = {
 export type GalleryDetail = GalleryItemBase & {
   type: 'detail';
   id: string;
-  embedUrl: string;
+  embedUrl?: string;
   embedTitle?: string;
 };
 

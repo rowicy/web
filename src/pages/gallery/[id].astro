@@ -24,15 +24,24 @@ const { item } = Astro.props;
   <Section>
     <div class="mx-auto max-w-4xl">
       <p class="mb-4">{item.description}</p>
-      <iframe
-        class="block aspect-video w-full rounded-md border-0 bg-muted"
-        src={item.embedUrl}
-        title={item.embedTitle?.trim() || item.title}
-        loading="lazy"
-        allowfullscreen
-        allow="web-share"></iframe>
+      {
+        item.embedUrl?.trim() && (
+          <iframe
+            class="block aspect-video w-full rounded-md border-0 bg-muted"
+            src={item.embedUrl}
+            title={item.embedTitle?.trim() || item.title}
+            loading="lazy"
+            allowfullscreen
+            allow="web-share"
+          />
+        )
+      }
       <a class="mt-4 inline-block text-sm underline" href={item.href}>
-        {item.title}の掲載元を見る
+        {
+          item.embedUrl?.trim()
+            ? `${item.title}の掲載元を見る`
+            : `${item.title}を見る`
+        }
       </a>
     </div>
   </Section>
