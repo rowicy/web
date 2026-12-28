@@ -24,6 +24,7 @@ const title = 'Gallery';
             <a
               class="group block h-full rounded-lg border bg-card p-4 text-card-foreground shadow-sm sm:p-6"
               href={item.type === 'detail' ? `/gallery/${item.id}` : item.href}
+              target={item.type === 'external' ? '_blank' : '_self'}
             >
               <h2 class="flex items-center gap-2 text-2xl font-semibold group-hover:underline group-focus-visible:underline">
                 {item.title}
