@@ -10,7 +10,6 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 10
-    assignees: ['naoki-00-ito']
     commit-message:
       prefix: '🔧 build(dependabot)'
     groups:
@@ -33,7 +32,6 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 10
-    assignees: ['naoki-00-ito']
     commit-message:
       prefix: '🐎 ci(dependabot)'
     groups:
