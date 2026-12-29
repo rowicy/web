@@ -10,7 +10,7 @@ type Props = {
 const Header = ({ children }: Props) => {
   return (
     <header className="fixed z-50 w-full bg-primary">
-      <div className="container flex items-center justify-between gap-6 py-2">
+      <div className="site-container flex items-center justify-between gap-6 py-2">
         <a
           href="/"
           className="flex items-center gap-1 text-xl font-medium text-white transition hover:opacity-70 md:text-2xl"
