@@ -99,3 +99,26 @@ pnpm format
    - **マージ前にローカルで表示確認を行うこと**
 4. developブランチをmainブランチへマージする
    - **プルリクエスト作成時にプレビューURLが発行されるので、表示の確認を行うこと**
+
+## 表示回帰テスト
+
+`Visual regression` は、PR のマージ先コミットと作業ブランチの先端を
+同じ環境でビルドし、トップ・ギャラリー・ブログ記事の全ページ画像を
+Chromium の幅390pxと1440pxで比較します。JavaScript は無効にし、
+ブラウザからの外部通信を遮断した状態で、初期表示を比較します。
+
+意図しない差分が出るとチェックが失敗します。Actions の
+`visual-regression-diffs` で変更前・変更後・差分の画像を確認できます。
+意図した変更だと確認した場合は、同じフォルダーの `approval.json` の
+該当項目を `tests/visual/approved-diffs.json` に追加してコミットします。
+承認はそのページ・画面幅の画像ペアに限り有効です。片方の画像が変わると
+再確認が必要になります。
+
+ローカルではマージ先と作業ブランチを別々の作業ツリーに用意し、両方で
+`pnpm install --frozen-lockfile` と `pnpm build` を実行します。作業ブランチ側で、
+Python 3 が利用できる環境で次のコマンドを実行します。
+
+```sh
+pnpm exec playwright install chromium
+VISUAL_BASE_DIR=/absolute/path/to/base-worktree pnpm test:visual
+```

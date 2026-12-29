@@ -1,0 +1,77 @@
+name: Visual regression
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+    paths-ignore:
+      - .github/dependabot.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      TZ: UTC
+    steps:
+      - name: Check out PR head
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+      - name: Check out target branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: candidate/package.json
+      - name: Set up Node.js for target branch
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: baseline/.nvmrc
+          cache: pnpm
+          cache-dependency-path: baseline/pnpm-lock.yaml
+      - name: Build target branch
+        working-directory: baseline
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+      - name: Set up Node.js for PR head
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: candidate/.nvmrc
+          cache: pnpm
+          cache-dependency-path: candidate/pnpm-lock.yaml
+      - name: Build PR head
+        working-directory: candidate
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+      - name: Install Chromium
+        working-directory: candidate
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Compare screenshots
+        working-directory: candidate
+        env:
+          VISUAL_BASE_DIR: ${{ github.workspace }}/baseline
+        run: pnpm test:visual
+      - name: Upload screenshot differences
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-regression-diffs
+          path: candidate/test-results/
+          retention-days: 7
