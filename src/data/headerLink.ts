@@ -14,6 +14,10 @@ const headerLink: HeaderLink[] = [
     href: '/product',
   },
   {
+    name: 'Gallery',
+    href: '/gallery',
+  },
+  {
     name: 'Blog',
     href: '/blog',
   },
