@@ -9,6 +9,8 @@ on:
     branches:
       - develop
       - main
+    paths-ignore:
+      - .github/dependabot.yml
 
 jobs:
   test:

@@ -1,0 +1,47 @@
+version: 2
+updates:
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'friday'
+      time: '20:00'
+      timezone: 'Asia/Tokyo'
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 10
+    assignees: ['naoki-00-ito']
+    commit-message:
+      prefix: '🔧 build(dependabot)'
+    groups:
+      npm-patch:
+        applies-to: 'version-updates'
+        patterns: ['*']
+        update-types: ['patch']
+      npm-minor:
+        applies-to: 'version-updates'
+        patterns: ['*']
+        update-types: ['minor']
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'friday'
+      time: '20:00'
+      timezone: 'Asia/Tokyo'
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 10
+    assignees: ['naoki-00-ito']
+    commit-message:
+      prefix: '🐎 ci(dependabot)'
+    groups:
+      actions-patch:
+        applies-to: 'version-updates'
+        patterns: ['*']
+        update-types: ['patch']
+      actions-minor:
+        applies-to: 'version-updates'
+        patterns: ['*']
+        update-types: ['minor']
