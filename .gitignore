@@ -26,3 +26,7 @@ pnpm-debug.log*
 
 # exclude ignore
 !.vscode/extensions.json
+
+# Playwright visual regression output
+visual-baselines/
+test-results/
