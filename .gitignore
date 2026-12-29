@@ -23,7 +23,6 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 .devcontainer/devcontainer.json
-.github/dependabot.yml
 
 # exclude ignore
 !.vscode/extensions.json
