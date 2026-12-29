@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import tailwind from '@astrojs/tailwind';
+import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import partytown from '@astrojs/partytown';
 import rehypeToc from 'rehype-toc';
@@ -31,6 +31,7 @@ export default defineConfig({
   prefetch: {
     prefetchAll: true,
   },
+  vite: { plugins: [tailwindcss()] },
   integrations: [
     react(),
     expressiveCode({
@@ -60,9 +61,6 @@ export default defineConfig({
           terminalBackground: '#262B30',
         },
       },
-    }),
-    tailwind({
-      applyBaseStyles: false,
     }),
     sitemap(),
     partytown({
