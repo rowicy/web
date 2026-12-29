@@ -99,3 +99,20 @@ pnpm format
    - **マージ前にローカルで表示確認を行うこと**
 4. developブランチをmainブランチへマージする
    - **プルリクエスト作成時にプレビューURLが発行されるので、表示の確認を行うこと**
+
+## Tailwind の表示回帰テスト
+
+比較元の `develop` と比較先を別々の作業ツリーに用意し、それぞれ
+`pnpm install --frozen-lockfile` と `pnpm build` を実行します。その後、
+`pnpm preview --host 127.0.0.1 --port 4311` で比較元を、ポート
+`4312` で比較先を起動します。
+
+比較先の作業ツリーで実行します。
+
+```sh
+pnpm exec playwright install chromium
+pnpm test:visual http://127.0.0.1:4311 http://127.0.0.1:4312
+```
+
+トップ、ギャラリー、ブログ記事について、幅390pxと1440pxのChromiumで
+コンテナの寸法や色、フォント、カードのスタイル、横方向のはみ出しを比較します。
