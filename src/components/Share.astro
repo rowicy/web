@@ -34,21 +34,19 @@ const links = [
   <Separator />
   <h3 class="mt-8 text-xl">Share</h3>
   <ul class="flex flex-wrap gap-2">
-    {
-      links.map(link => {
-        return (
-          <ButtonLink
-            href={link.url}
-            icon={true}
-            blank={true}
-            rel="noopener noreferrer"
-            label={link.label}
-          >
-            <Icon name={link.name} />
-          </ButtonLink>
-        );
-      })
-    }
+    {links.map(link => {
+      return (
+        <ButtonLink
+          href={link.url}
+          icon={true}
+          blank={true}
+          rel="noopener noreferrer"
+          label={link.label}
+        >
+          <Icon name={link.name} />
+        </ButtonLink>
+      );
+    })}
   </ul>
   <Separator className="mt-8" />
 </div>

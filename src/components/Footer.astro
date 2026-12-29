@@ -11,10 +11,11 @@ const year = now.getFullYear();
   <div class="container">
     <Social />
     <p class="mt-8 text-center">
-      <small
-        >&copy; {yearStart}{year > yearStart && ` - ${year}`}
-        {siteInfo.appName}</small
-      >
+      <small>
+        &copy; {yearStart}
+        {year > yearStart && ` - ${year}`}
+        {siteInfo.appName}
+      </small>
     </p>
   </div>
 </footer>
